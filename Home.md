@@ -16,3 +16,38 @@ A number of types are defined as named types for byte slices and are intended to
 
 ### Bit twiddling and base order
 This library usually works with bases in the order ACTG and ACUG. In this order, bits 1 and 2 of the ASCII representations are 00, 01, 10, and 11, allowing indexes 0, 1, 2, 3 to be directly obtained from the ASCII. Yes, T and U are the same, 10.  In some cases this bit pattern is exploited for efficiency, in other cases this base order is maintained just for consistency within the library.
+
+# Functionality
+Godoc's alphabetical presentation is a little messy for this package.  Here are some topic groupings.  Only the tersest descriptions are given here; see the godoc for full documentation.
+
+## Basic sequence operations
+Sequence types defined simply as `[]byte` are `Seq`, `DNA`, `DNA8`, `RNA`, `RNA8`, `AA`, `AA20`.  These types have no constructor functions; simply use a type conversion from `[]byte` or `string`.  They all have stringers which are simple string type conversions.  Also a number of functions work directly on string values.
+
+As a term, a `kmer` is a sequence of a certain number (k) bytes.  There is no separate type defined for a single kmer value but the list type `Kmers []DNA8` carries the assumption that all list elements are the same length.  In contrast elements of `DNA8List []DNA8` may or may not be all the same length, depending on context.
+
+### Seq
+These are general purpose string algorithms on byte sequences.
+* ASCII case conversion: `Seq.ToLower`, `Seq.ToUpper`
+
+## Statistics
+* Hamming distance: `Seq.Hamming`
+* Symbol count histograms: `Seq.Freq`, `Seq.FreqMap`
+* Search statistics: `Seq.AllCount`
+
+## Sequence assembly
+
+## Sequence searching
+* Linear search: `Seq.AllIndex`, `Seq.AllCount`, `Seq.HammingAllIndex`
+* Find most frequent: `ModalKmers(string)`
+* Find clustered repeats: `KmerClumps(string)`
+* Find best match: `Seq.KmersNearestMotif`
+
+## Sequence alignment
+
+## Protein mass spectrometry
+
+## Evolution
+
+## Quirky half-baked stuff
+* Delete sub-sequences: `Splice(string)`
+* DeBruijn stuff: `KmerComposition`, `Adjacency`, `Overlap`, `DeBruijn`, `DeBruijnK`
