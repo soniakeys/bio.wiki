@@ -25,22 +25,32 @@ Sequence types defined simply as `[]byte` are `Seq`, `DNA`, `DNA8`, `RNA`, `RNA8
 
 As a term, a `kmer` is a sequence of a certain number (k) bytes.  There is no separate type defined for a single kmer value but the list type `Kmers []DNA8` carries the assumption that all list elements are the same length.  In contrast elements of `DNA8List []DNA8` may or may not be all the same length, depending on context.
 
-### Seq
-These are general purpose string algorithms on byte sequences.
-* ASCII case conversion: `Seq.ToLower`, `Seq.ToUpper`
+### Simple transformations
+* ASCII case conversion: `Seq.ToLower`, `Seq.ToUpper`,
+* DNA to RNA: `DNA.Transcribe`, `DNA8.Transcribe`
+* Complement, reverse complement: `DNA8Complement`, `DNA8.ReverseComplement`
+* With IUPAC ambiguity: `DNAComplement`, `DNA.ReverseComplement`
 
-## Statistics
-* Hamming distance: `Seq.Hamming`
-* Symbol count histograms: `Seq.Freq`, `Seq.FreqMap`
+## Simple tests and statistics
+* Hamming distance: `Seq.Hamming`, `DNA8.Hamming`
+* Symbol counts: `Seq.Freq`, `Seq.FreqMap`, `DNA.BaseFreq`, `DNA8.BaseFreq`, `DNA.GCContent`, `DNA8.GCContent`
 * Search statistics: `Seq.AllCount`
+* `GCSkew`, `TiTvRatio(DNA)`, `TiTvRatio(DNA8)`
+
+## Combinatorial
+`KmerComposition(string)`, `DNA8.HammingVariants`, `DNA8.Inc`
 
 ## Sequence assembly
 
 ## Sequence searching
 * Linear search: `Seq.AllIndex`, `Seq.AllCount`, `Seq.HammingAllIndex`
-* Find most frequent: `ModalKmers(string)`
+* Search reading frames: `DNA8.AAFindAllIndex`, `DNA8.AAFindAllIndex3RC`
+* Find most frequent: `ModalKmers(string)`, `DNA8.ModalHammingKmers`, `DNA8.ModalHammingKmersRC`
 * Find clustered repeats: `KmerClumps(string)`
-* Find best match: `Seq.KmersNearestMotif`
+* Find best match: `Seq.KmersNearestMotif`, `DNA8.KmersNearestMotif`
+* Distance of best match `DNA8.MotifHamming`, `DNA8List.MotifHamming`
+* Replication origin: `MinGCSkew`
+* Find complement-palindromes: `DNA8.PalFindAllIndex`
 
 ## Sequence alignment
 
@@ -48,6 +58,6 @@ These are general purpose string algorithms on byte sequences.
 
 ## Evolution
 
-## Quirky half-baked stuff
+## Quirky half-baked stuff, maybe should be removed
 * Delete sub-sequences: `Splice(string)`
-* DeBruijn stuff: `KmerComposition`, `Adjacency`, `Overlap`, `DeBruijn`, `DeBruijnK`
+* DeBruijn stuff: `Adjacency`, `Overlap`, `DeBruijn`, `DeBruijnK`
