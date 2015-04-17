@@ -32,19 +32,22 @@ As a term, a `kmer` is a sequence of a certain number (k) bytes.  There is no se
 * With IUPAC ambiguity: `DNAComplement`, `DNA.ReverseComplement`
 
 ## Simple tests and statistics
+* Data validation: `Kmers.Uniform`
 * Hamming distance: `Seq.Hamming`, `DNA8.Hamming`
 * Symbol counts: `Seq.Freq`, `Seq.FreqMap`, `DNA.BaseFreq`, `DNA8.BaseFreq`, `RNA8.BaseFreq`, `DNA.GCContent`, `DNA8.GCContent`
-* Search statistics: `Seq.AllCount`
 * `GCSkew`, `TiTvRatio(DNA)`, `TiTvRatio(DNA8)`
-* Data validation: `Kmers.Uniform`
+* Determine leader board cut index: `Cut(sort.Interface`
+* Search a softed list: `NearestFloat64`
 
 ## Combinatorial
-`KmerComposition(string)`, `DNA8.HammingVariants`, `DNA8.Inc`
-
-## Sequence assembly
+* Enumerate all kmers in a sequence: `KmerComposition(string)`
+* Enumerate all variants of a single kmer, `DNA8.HammingVariants`
+* Enumerate all possible kmers for a given k: `DNA8.Inc`
+* Compute all possible for a given k: `NumSubPepLinear`, ,NumSubPepCyclic`
 
 ## Sequence searching
 * Linear search: `Seq.AllIndex`, `Seq.AllCount`, `Seq.HammingAllIndex`
+* Count only: `Seq.AllCount`
 * Search reading frames: `DNA8.AAFindAllIndex`, `DNA8.AAFindAllIndex3RC`
 * Find most frequent: `ModalKmers(string)`, `DNA8.ModalHammingKmers`, `DNA8.ModalHammingKmersRC`
 * Find clustered repeats: `KmerClumps(string)`
@@ -56,12 +59,11 @@ As a term, a `kmer` is a sequence of a certain number (k) bytes.  There is no se
 
 ## Profile and consensus
 A `CountProfile` object holds integer counts, a `FracProfile` normalizes these to float64 values <= 1.0.
-* `DNAConsensus([]DNA)` computes consensus and "match" score directly from strings without constructing profile
+* `DNAConsensus([]DNA)` computes consensus and "match" score directly from sequences without constructing profile
 * `Kmers.Consensus` as above, but for DNA8
 * `Kmers.ConsensusHamming` computes cumulative hamming distance ("mismatch") directly from kmers without constructing profile
 * `Kmers.Entropy` computes Entropy -- "mismatch" sense like hamming but better
 * `Kmers.EntropyContributions` individual entropy terms
-
 * `Kmers.CountProfile`, `CountProfile.Add` construct a profile
 * `CountProfile.Consensus` returns DNA consensus and "match" score
 * `Kmers.FracProfile`, `Kmers.LaplaceProfile` construct
@@ -71,9 +73,30 @@ A `CountProfile` object holds integer counts, a `FracProfile` normalizes these t
 
 ## Sequence alignment
 
-## Protein mass spectrometry
+## Sequence assembly
 
-## Evolution
+## Protein mass spectrometry
+Associated types are `AAMass`, `MassSpec`
+Mass lookup: `AA20MonoisotopicMass`, `AA20MonoisotopicMassTable`
+Compute mass: `AA20.Weight`
+Other constants, values: `AA20Alphabet`, `AA20Lightest`, `AA20Heaviest`, `ProtonMass`, `WaterMassAverage`, `WaterMassMonoisotopic`
+Convert to float64 sequence: `AA20.MonoisotopicMass`
+* Synthesize spectrum for sequence: `AAMass.LinearSpec`, `AAMass.CyclicSpec`, `AA20.PrefixSpectrum`
+* Compare spectra: `MassSpec.Overlap`
+* Sequence cyclic peptides from spectrum: `MassSpec.SeqCyclic20`
+
+Reflecting the introductory course material, algorithms are first developed with the simplification of integer masses.  Associated types are `AAInt`, `AA18Int`, `IntSpec`, `MassCounts`, `AAInt`
+* Mass lookup: `AA20IntegerMass`, `AA20IntegerMassTable`
+* Identify amino acid: `AA20NearestMass`
+* Convert to an integer sequence: `AA20.Int`
+* Histogram: `IntSpec.Counts`
+* Compare spectra: `IntSpec.Equal`
+* Compare to spectrum: `AAInt.CyclicCommonCounts`, `AAInt.LinearCommonCounts`
+* Synthesize spectrum for sequence: `AAInt.LinearSpec`, `AAInt.CyclicSpec`
+* Sequence cyclic peptides from spectrum: `IntSpec.SeqCyclicTheo`, `IntSpec.SeqCyclicExp`, `IntSpec.SeqCyclic18Exp`
+* Convolution: `IntSpec.Convolve`
+
+## Phylogenics
 
 ## Quirky half-baked stuff, maybe should be removed
 * Delete sub-sequences: `Splice(string)`
