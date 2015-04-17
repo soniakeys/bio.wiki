@@ -9,8 +9,8 @@ It's a mess, and very incomplete.  Many functions retain quirks of their origina
 ## Source organization
 One big package!  Perhaps it can be split along some logical lines in the future but for now everything is in package `bio`.
 
-## Themes
-The general theme is to use very simple types with the goal of performance.  (Material here copied from doc.go.)
+## Theme
+The general theme is to use very simple types with the goal of performance.
 
 ### Sequence types
 Byte slices, as []byte with no named type are used as the most general sequence type and a number of functions will operate on this type.  These functions will generally implement some string algorithm that is not specific to DNA or peptides.  These functions will generally treat []byte as a sequence of symbols and perform case sensitive symbol comparisons.
