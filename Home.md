@@ -25,6 +25,10 @@ Sequence types defined simply as `[]byte` are `Seq`, `DNA`, `DNA8`, `RNA`, `RNA8
 
 As a term, a `kmer` is a sequence of a certain number (k) bytes.  There is no separate type defined for a single kmer value but the list type `Kmers []DNA8` carries the assumption that all list elements are the same length.  In contrast elements of `DNA8List []DNA8` may or may not be all the same length, depending on context.
 
+### IO
+* `ReadFASTA`, `FASTASeq.ID`
+* `ReadFASTAFile`, `FASTAReader.ReadSequence`
+
 ### Simple transformations
 * ASCII case conversion: `Seq.ToLower`, `Seq.ToUpper`,
 * DNA to RNA: `DNA.Transcribe`, `DNA8.Transcribe`
@@ -36,8 +40,8 @@ As a term, a `kmer` is a sequence of a certain number (k) bytes.  There is no se
 * Hamming distance: `Seq.Hamming`, `DNA8.Hamming`
 * Symbol counts: `Seq.Freq`, `Seq.FreqMap`, `DNA.BaseFreq`, `DNA8.BaseFreq`, `RNA8.BaseFreq`, `DNA.GCContent`, `DNA8.GCContent`
 * `GCSkew`, `TiTvRatio(DNA)`, `TiTvRatio(DNA8)`
-* Determine leader board cut index: `Cut(sort.Interface`
-* Search a softed list: `NearestFloat64`
+* Determine leader board cut index: `Cut(sort.Interface)`
+* Float64s: `NearestFloat64`, `ParseFloats`, `Quantize`
 
 ## Combinatorial
 * Enumerate all kmers in a sequence: `KmerComposition(string)`
@@ -48,6 +52,7 @@ As a term, a `kmer` is a sequence of a certain number (k) bytes.  There is no se
 ## Sequence searching
 * Linear search: `Seq.AllIndex`, `Seq.AllCount`, `Seq.HammingAllIndex`
 * Count only: `Seq.AllCount`
+* Knuth Morris Pratt: `NewKMP`
 * Search reading frames: `DNA8.AAFindAllIndex`, `DNA8.AAFindAllIndex3RC`
 * Find most frequent: `ModalKmers(string)`, `DNA8.ModalHammingKmers`, `DNA8.ModalHammingKmersRC`
 * Find clustered repeats: `KmerClumps(string)`
@@ -72,8 +77,14 @@ A `CountProfile` object holds integer counts, a `FracProfile` normalizes these t
 * `FracProfile.MostProbKmer`, FracProfile.MostProbKmers`  construct the most probable kmers
 
 ## Sequence alignment
+* Pairwise linear space: `AlignGlobal2([]byte)`, 
+* Pairwise proteins: `Align(AA20)`, `LinearGap(AA)`, `ConstantGap(AA)`
 
 ## Sequence assembly
+* `AlignLong([]string)`,
+
+## Sequence mapping
+* Restriction sites: `SolvePartialDigest`
 
 ## Protein mass spectrometry
 Associated types are `AAMass`, `MassSpec`
@@ -94,7 +105,7 @@ Reflecting the introductory course material, algorithms are first developed with
 * Compare to spectrum: `AAInt.CyclicCommonCounts`, `AAInt.LinearCommonCounts`
 * Synthesize spectrum for sequence: `AAInt.LinearSpec`, `AAInt.CyclicSpec`
 * Sequence cyclic peptides from spectrum: `IntSpec.SeqCyclicTheo`, `IntSpec.SeqCyclicExp`, `IntSpec.SeqCyclic18Exp`
-* Convolution: `IntSpec.Convolve`
+* Convolution: `IntSpec.Convolve`, `ConvolveSpectra`
 
 ## Phylogenics
 
