@@ -3,6 +3,9 @@ A bioinformatics package in Go.
 
 Routines here were initially inspired by lessons from online bioinformatics courses.  The current purpose of the code is still simply for the author to explore bioinformatics in Go.  Yet, the collection of implemented algorithms is growing and so the purpose of this document is to provide organizing documentation beyond the godoc comments in the source.
 
+## Status
+It's a mess, and very incomplete.  Many functions retain quirks of their originating programming assignments.  Some functions have duplicate implementations, generally originating from assignments in different courses that cover the same topic.  It is a goal though, to move code away from the specific requirements of course assignments and toward more consistent, more general functionality using more standard terminology.
+
 ## Source organization
 One big package!  Perhaps it can be split along some logical lines in the future but for now everything is in package `bio`.
 
