@@ -37,6 +37,8 @@ As a term, a `kmer` is a sequence of a certain number (k) bytes.  There is no se
 * DNA to RNA: `DNA.Transcribe`, `DNA8.Transcribe`
 * Complement, reverse complement: `DNA8Complement`, `DNA8.ReverseComplement`
 * With IUPAC ambiguity: `DNAComplement`, `DNA.ReverseComplement`
+* Constants and variables: `CodonTable`, `DNAStart`, `RNAStart`, `AAStop`
+* Translation: `CodonIndex`, `TranslateCodon`, `IsStartCodon`, `DNA8.Translate`, `DNA8.TranslateORF`
 
 ## Simple tests and statistics
 * Data validation: `Kmers.Uniform`
