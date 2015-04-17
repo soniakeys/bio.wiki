@@ -33,9 +33,10 @@ As a term, a `kmer` is a sequence of a certain number (k) bytes.  There is no se
 
 ## Simple tests and statistics
 * Hamming distance: `Seq.Hamming`, `DNA8.Hamming`
-* Symbol counts: `Seq.Freq`, `Seq.FreqMap`, `DNA.BaseFreq`, `DNA8.BaseFreq`, `DNA.GCContent`, `DNA8.GCContent`
+* Symbol counts: `Seq.Freq`, `Seq.FreqMap`, `DNA.BaseFreq`, `DNA8.BaseFreq`, `RNA8.BaseFreq`, `DNA.GCContent`, `DNA8.GCContent`
 * Search statistics: `Seq.AllCount`
 * `GCSkew`, `TiTvRatio(DNA)`, `TiTvRatio(DNA8)`
+* Data validation: `Kmers.Uniform`
 
 ## Combinatorial
 `KmerComposition(string)`, `DNA8.HammingVariants`, `DNA8.Inc`
@@ -51,6 +52,22 @@ As a term, a `kmer` is a sequence of a certain number (k) bytes.  There is no se
 * Distance of best match `DNA8.MotifHamming`, `DNA8List.MotifHamming`
 * Replication origin: `MinGCSkew`
 * Find complement-palindromes: `DNA8.PalFindAllIndex`
+* Find motifs common to each sequence in a list: `DNA8List.HammingMotifs`, `DNA8List.MedianMotifs`, `DNA8List.GreedyMotifSearch`, `DNA8List.RandomMotifSearch`, `DNA8List.GibbsMotifSearch`
+
+## Profile and consensus
+A `CountProfile` object holds integer counts, a `FracProfile` normalizes these to float64 values <= 1.0.
+* `DNAConsensus([]DNA)` computes consensus and "match" score directly from strings without constructing profile
+* `Kmers.Consensus` as above, but for DNA8
+* `Kmers.ConsensusHamming` computes cumulative hamming distance ("mismatch") directly from kmers without constructing profile
+* `Kmers.Entropy` computes Entropy -- "mismatch" sense like hamming but better
+* `Kmers.EntropyContributions` individual entropy terms
+
+* `Kmers.CountProfile`, `CountProfile.Add` construct a profile
+* `CountProfile.Consensus` returns DNA consensus and "match" score
+* `Kmers.FracProfile`, `Kmers.LaplaceProfile` construct
+* `FracProfile.Entropy`, `FracProfile.CrossEntropy`, `FracProfile.RelativeEntropy`
+* `FracProfile.KmerProbability` compute probability of a given kmer
+* `FracProfile.MostProbKmer`, FracProfile.MostProbKmers`  construct the most probable kmers
 
 ## Sequence alignment
 
