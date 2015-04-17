@@ -1,7 +1,7 @@
 # Bio
 A bioinformatics package in Go.
 
-Routines here were initially inspired by lessons from online bioinformatics courses.  The current purpose of the code is still simply for the author to explore bioinformatics in Go.  Yet, the collection of implemented algorithms is growing and so the purpose of this document is to provide organizing documentation beyond the godoc comments in the source.
+Routines here were initially inspired by lessons from online bioinformatics courses and exercises.  The current purpose of the code is still simply for the author to explore bioinformatics in Go.  Yet, the collection of implemented algorithms is growing and so the purpose of this document is to provide organizing documentation beyond the godoc comments in the source.
 
 ## Status
 It's a mess, and very incomplete.  Many functions retain quirks of their originating programming assignments.  Some functions have duplicate implementations, generally originating from assignments in different courses that cover the same topic.  It is a goal though, to move code away from the specific requirements of course assignments and toward more consistent, more general functionality using more standard terminology.
@@ -81,7 +81,7 @@ A `CountProfile` object holds integer counts, a `FracProfile` normalizes these t
 
 ## Sequence alignment
 * Pairwise linear space: `AlignGlobal2([]byte)`, 
-* Pairwise proteins: `Align(AA20)`, `LinearGap(AA)`, `ConstantGap(AA)`
+* Pairwise proteins: `PAM250`, `Blosum62`, `Align(AA20)`, `LinearGap(AA)`, `ConstantGap(AA)`
 
 ## Sequence assembly
 * `AlignLong([]string)`,
@@ -111,6 +111,9 @@ Reflecting the introductory course material, algorithms are first developed with
 * Convolution: `IntSpec.Convolve`, `ConvolveSpectra`
 
 ## Phylogenics
+* Newick Trees: `ParseNewick`, `NewickNames.RootedDistance`, `NewickNames.RootedDistance`, `NewickNode.Unrooted`
+* Charcter arrays: `CharacterTableFromStrings`, `CharacterArray.SetString`, `setU(CharacterArray)`, `setN(CharacterArray)`, `CharacterArray.IncludeArray`, `CharacterArray.IncludeTaxon`
+* Queries: `CharacterArray.Len`, `CharacterArray.TaxaPresent`, `CharacterArray.Trivial`, `CharacterArray.Subset`
 
 ## Quirky half-baked stuff, maybe should be removed
 * Delete sub-sequences: `Splice(string)`
