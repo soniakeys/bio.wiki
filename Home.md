@@ -34,6 +34,7 @@ As a term, a `kmer` is a sequence of a certain number (k) bytes.  There is no se
 
 ### Simple transformations
 * ASCII case conversion: `Seq.ToLower`, `Seq.ToUpper`,
+* Delete sub-sequences: `Splice(string)`
 * DNA to RNA: `DNA.Transcribe`, `DNA8.Transcribe`
 * Complement, reverse complement: `DNA8Complement`, `DNA8.ReverseComplement`
 * With IUPAC ambiguity: `DNAComplement`, `DNA.ReverseComplement`
@@ -52,7 +53,7 @@ As a term, a `kmer` is a sequence of a certain number (k) bytes.  There is no se
 * Enumerate all kmers in a sequence: `KmerComposition(string)`
 * Enumerate all variants of a single kmer, `DNA8.HammingVariants`
 * Enumerate all possible kmers for a given k: `DNA8.Inc`
-* Compute all possible for a given k: `NumSubPepLinear`, ,NumSubPepCyclic`
+* Compute all possible for a given k: `NumSubPepLinear`, `NumSubPepCyclic`
 
 ## Sequence searching
 * Linear search: `Seq.AllIndex`, `Seq.AllCount`, `Seq.HammingAllIndex`
@@ -86,6 +87,7 @@ A `CountProfile` object holds integer counts, a `FracProfile` normalizes these t
 * Pairwise proteins: `PAM250`, `Blosum62`, `Align(AA20)`, `LinearGap(AA)`, `ConstantGap(AA)`
 
 ## Sequence assembly
+* DeBruijn stuff: `Adjacency`, `Overlap`, `DeBruijn`, `DeBruijnK`
 * `AlignLong([]string)`,
 
 ## Sequence mapping
@@ -116,7 +118,3 @@ Reflecting the introductory course material, algorithms are first developed with
 * Newick Trees: `ParseNewick`, `NewickNames.RootedDistance`, `NewickNames.RootedDistance`, `NewickNode.Unrooted`
 * Charcter arrays: `CharacterTableFromStrings`, `CharacterArray.SetString`, `setU(CharacterArray)`, `setN(CharacterArray)`, `CharacterArray.IncludeArray`, `CharacterArray.IncludeTaxon`
 * Queries: `CharacterArray.Len`, `CharacterArray.TaxaPresent`, `CharacterArray.Trivial`, `CharacterArray.Subset`
-
-## Quirky half-baked stuff, maybe should be removed
-* Delete sub-sequences: `Splice(string)`
-* DeBruijn stuff: `Adjacency`, `Overlap`, `DeBruijn`, `DeBruijnK`
