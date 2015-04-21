@@ -117,6 +117,7 @@ Reflecting the introductory course material, algorithms are first developed with
 ## Phylogenics
 * Tree from distance matrix: `DistanceMatrix.AdditiveTree`, `DistanceMatrix.UPGMA`, `DistanceMatrix.NeighborJoin`
 * Generate test data: `RandomBinaryTree`, `RandomAdditiveMatrix`
+* Max parsimony: `DNA8MaxParsimonyRooted`, `DNA8MaxParsimonyUnooted`
 * Newick trees: `ParseNewick`, `NewickNames.RootedDistance`, `NewickNames.RootedDistance`, `NewickNode.Unrooted`
 * Charcter arrays: `CharacterTableFromStrings`, `CharacterArray.SetString`, `setU(CharacterArray)`, `setN(CharacterArray)`, `CharacterArray.IncludeArray`, `CharacterArray.IncludeTaxon`
 * Queries: `CharacterArray.Len`, `CharacterArray.TaxaPresent`, `CharacterArray.Trivial`, `CharacterArray.Subset`
