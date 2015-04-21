@@ -42,7 +42,7 @@ As a term, a `kmer` is a sequence of a certain number (k) bytes.  There is no se
 * Translation: `CodonIndex`, `TranslateCodon`, `IsStartCodon`, `DNA8.Translate`, `DNA8.TranslateORF`
 
 ## Simple tests and statistics
-* Data validation: `Kmers.Uniform`
+* Data validation: `Kmers.Uniform`, `DistanceMatrix.Validate`, `DistanceMatrix.Additive`
 * Hamming distance: `Seq.Hamming`, `DNA8.Hamming`
 * Symbol counts: `Seq.Freq`, `Seq.FreqMap`, `DNA.BaseFreq`, `DNA8.BaseFreq`, `RNA8.BaseFreq`, `DNA.GCContent`, `DNA8.GCContent`
 * `GCSkew`, `TiTvRatio(DNA)`, `TiTvRatio(DNA8)`
@@ -115,6 +115,8 @@ Reflecting the introductory course material, algorithms are first developed with
 * Convolution: `IntSpec.Convolve`, `ConvolveSpectra`
 
 ## Phylogenics
-* Newick Trees: `ParseNewick`, `NewickNames.RootedDistance`, `NewickNames.RootedDistance`, `NewickNode.Unrooted`
+* Tree from distance matrix: `DistanceMatrix.AdditiveTree`, `DistanceMatrix.UPGMA`, `DistanceMatrix.NeighborJoin`
+* Generate test data: `RandomBinaryTree`, `RandomAdditiveMatrix`
+* Newick trees: `ParseNewick`, `NewickNames.RootedDistance`, `NewickNames.RootedDistance`, `NewickNode.Unrooted`
 * Charcter arrays: `CharacterTableFromStrings`, `CharacterArray.SetString`, `setU(CharacterArray)`, `setN(CharacterArray)`, `CharacterArray.IncludeArray`, `CharacterArray.IncludeTaxon`
 * Queries: `CharacterArray.Len`, `CharacterArray.TaxaPresent`, `CharacterArray.Trivial`, `CharacterArray.Subset`
