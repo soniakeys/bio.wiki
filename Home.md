@@ -4,7 +4,7 @@ A bioinformatics package in Go.
 Routines here were initially inspired by lessons from online bioinformatics courses and exercises.  The current purpose of the code is still simply for the author to explore bioinformatics in Go.  Yet, the collection of implemented algorithms is growing and so the purpose of this document is to provide organizing documentation beyond the godoc comments in the source.
 
 ## Status
-It's a mess, and very incomplete.  Many functions retain quirks of their originating programming assignments.  Some functions have duplicate implementations, generally originating from assignments in different courses that cover the same topic.  It is a goal though, to move code away from the specific requirements of course assignments and toward more consistent, more general functionality using more standard terminology.
+It's a mess, and very incomplete.  Many functions retain quirks of their originating programming assignments.  Some functions have duplicate implementations, generally originating from assignments in different courses that cover the same topic.  It is a goal though, to move code away from the specific requirements of course assignments and toward more consistent, more general functionality using more standard terminology.  So, someday it should have some direction *towards* some new goals.  It's not really time yet.
 
 ## Source organization
 One big package!  Perhaps it can be split along some logical lines in the future but for now everything is in package `bio`.
@@ -27,6 +27,9 @@ Godoc's alphabetical presentation is a little messy for this package.  Here are 
 Sequence types defined simply as `[]byte` are `Seq`, `DNA`, `DNA8`, `RNA`, `RNA8`, `AA`, `AA20`.  These types have no constructor functions; simply use a type conversion from `[]byte` or `string`.  They all have stringers which are simple string type conversions.  Also a number of functions work directly on string values.
 
 As a term, a `kmer` is a sequence of a certain number (k) bytes.  There is no separate type defined for a single kmer value but the list type `Kmers []DNA8` carries the assumption that all list elements are the same length.  In contrast elements of `DNA8List []DNA8` may or may not be all the same length, depending on context.
+
+## Errors and panics
+It's kinda panicky currently.  For performance, you might want to say in a lot of cases that arguments have to be as expected or else it's a programmer error and it's fair to panic.  It's not very nice though and probably lots of places where panics can currently happen should have a little added code to return errors if arguments are invalid.
 
 ### IO
 * `ReadFASTA`, `FASTASeq.ID`
