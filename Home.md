@@ -6,6 +6,8 @@ Routines here were initially inspired by lessons from online bioinformatics cour
 ## Status
 It's a mess, and very incomplete.  Many functions retain quirks of their originating programming assignments.  Some functions have duplicate implementations, generally originating from assignments in different courses that cover the same topic.  It is a goal though, to move code away from the specific requirements of course assignments and toward more consistent, more general functionality using more standard terminology.  So, someday it should have some direction *towards* some new goals.  It's not really time yet.
 
+Some parts of the library are about efficiency and comparing the efficiency of different algorithms.  To continue in that direction, more routines should have time or space complexity documented, more should be benchmarked to support the documented claims.
+
 ## Source organization
 One big package!  Perhaps it can be split along some logical lines in the future but for now everything is in package `bio`.
 
