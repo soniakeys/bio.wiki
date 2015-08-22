@@ -3,7 +3,14 @@ A bioinformatics package in Go.
 
 Routines here were initially inspired by lessons from online bioinformatics courses and exercises.  The current purpose of the code is still simply for the author to explore bioinformatics in Go.  Yet, the collection of implemented algorithms is growing and so the purpose of this document is to provide organizing documentation beyond the godoc comments in the source.
 
-## Status
+Outside this library, the author has other repositories useful for bioinformatics.
+
+* [Graph algorithms](https://github.com/soniakeys/graph), including Eulerian cycles and paths.
+* [Clustering](https://github.com/soniakeys/cluster), including UPGMA and neighbor joining.
+* [Multiset](https://github.com/soniakeys/multiset), methods on a map-based data representation.
+* [Perm](https://github.com/soniakeys/perm), a few permutation generators.
+
+## Status of this library.
 It's a mess, and very incomplete.  Many functions retain quirks of their originating programming assignments.  Some functions have duplicate implementations, generally originating from assignments in different courses that cover the same topic.  It is a goal though, to move code away from the specific requirements of course assignments and toward more consistent, more general functionality using more standard terminology.  So, someday it should have some direction *towards* some new goals.  It's not really time yet.
 
 Some parts of the library are about efficiency and comparing the efficiency of different algorithms.  To continue in that direction, more routines should have time or space complexity documented, more should be benchmarked to support the documented claims.
