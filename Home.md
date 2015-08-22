@@ -34,8 +34,10 @@ As a term, a `kmer` is a sequence of a certain number (k) bytes.  There is no se
 It's kinda panicky currently.  For performance, you might want to say in a lot of cases that arguments have to be as expected or else it's a programmer error and it's fair to panic.  It's not very nice though and probably lots of places where panics can currently happen should have a little added code to return errors if arguments are invalid.
 
 ### IO
-* `ReadFASTA`, `FASTASeq.ID`
-* `ReadFASTAFile`, `FASTAReader.ReadSequence`
+* `ReadFASTA`
+* `ReadFASTAFile`,
+* `FASTAReader.ReadSeq`
+* `FASTASeq.ID`, `FASTASeq.Desc`
 
 ### Simple transformations
 * ASCII case conversion: `Seq.ToLower`, `Seq.ToUpper`,
