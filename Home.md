@@ -8,7 +8,8 @@ Outside this library, the author has other repositories useful for bioinformatic
 * [Graph algorithms](https://github.com/soniakeys/graph), including Eulerian cycles and paths.
 * [Clustering](https://github.com/soniakeys/cluster), including UPGMA and neighbor joining.
 * [Multiset](https://github.com/soniakeys/multiset), methods on a map-based data representation.
-* [Perm](https://github.com/soniakeys/perm), a few permutation generators.
+* [Permutations](https://github.com/soniakeys/perm), a few permutation generators.
+* [Subsequences](https://github.com/soniakeys/subseq), longest increasing, longest common.
 
 ## Status of this library.
 It's a mess, and very incomplete.  Many functions retain quirks of their originating programming assignments.  Some functions have duplicate implementations, generally originating from assignments in different courses that cover the same topic.  It is a goal though, to move code away from the specific requirements of course assignments and toward more consistent, more general functionality using more standard terminology.  So, someday it should have some direction *towards* some new goals.  It's not really time yet.
