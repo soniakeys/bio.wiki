@@ -17,7 +17,7 @@ It's a mess, and very incomplete.  Many functions retain quirks of their origina
 Some parts of the library are about efficiency and comparing the efficiency of different algorithms.  To continue in that direction, more routines should have time or space complexity documented, more should be benchmarked to support the documented claims.
 
 ## Source organization
-One big package!  Perhaps it can be split along some logical lines in the future but for now everything is in package `bio`.
+One big package!  Perhaps it can be split along some logical lines in the future but for now everything is in package `bio`.  Well except for the package bio/logo, explained later.
 
 ## Theme
 The general theme is to use very simple types with the goal of performance.
