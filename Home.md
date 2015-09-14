@@ -17,7 +17,7 @@ It's a mess, and very incomplete.  Many functions retain quirks of their origina
 Some parts of the library are about efficiency and comparing the efficiency of different algorithms.  To continue in that direction, more routines should have time or space complexity documented, more should be benchmarked to support the documented claims.
 
 ## Source organization
-One big package!  Perhaps it can be split along some logical lines in the future but for now everything is in package `bio`.  Well except for the package bio/logo, explained later.
+One big package!  Perhaps it can be split along some logical lines in the future but for now everything is in package `bio`.  Well except for the package `bio/logo`, mentioned later.
 
 ## Theme
 The general theme is to use very simple types with the goal of performance.
@@ -63,6 +63,11 @@ It's kinda panicky currently.  For performance, you might want to say in a lot o
 * `GCSkew`, `TiTvRatio(DNA)`, `TiTvRatio(DNA8)`
 * Determine leader board cut index: `Cut(sort.Interface)`
 * Float64s: `NearestFloat64`, `ParseFloats`, `Quantize`
+
+## Motif logos
+In a separate packge `bio/logo` for namespace reasons, generates motif logos in the SVG format.
+* Motif generates the SVG
+* A raft of configuration functions control Motif.
 
 ## Combinatorial
 * Enumerate all kmers in a sequence: `KmerComposition(string)`
