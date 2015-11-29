@@ -25,18 +25,18 @@ The general theme is to use very simple types with the goal of performance.
 ### Sequence types
 Type `Seq []byte` is the most general sequence type and a number of functions will operate on this type.  Also some functions simply treat `[]byte` or `string` as sequences.  These functions will generally implement some string algorithm that is not specific to DNA or peptides.  These functions treat each byte as a separate symbol and generally perform case sensitive symbol comparisons.
 
-A number of types are defined as named types for byte slices and are intended to hold data restricted to some symbol set.  These are named with some indication of the expected symbol set and are documented with a list or description of the symbols.  Methods on the type will assume the symbol set.  For example the type DNA8 holds the eight symbols ACTGactg, the type AA20 holds the twenty IUPAC proteinogenic amino acid symbols.
+A number of types are defined as named types for byte slices and are intended to hold data restricted to some symbol set.  These are named with some indication of the expected symbol set and are documented with a list or description of the symbols.  Methods on the type will assume the symbol set.  For example the type `DNA8` holds the eight symbols [ACTGactg], the type `AA20` holds the twenty IUPAC proteinogenic amino acid symbols.
 
 ### Bit twiddling and base order
 This library usually works with bases in the order ACTG and ACUG. In this order, bits 1 and 2 of the ASCII representations are 00, 01, 10, and 11, allowing indexes 0, 1, 2, 3 to be directly obtained from the ASCII. Yes, T and U are the same, 10.  In some cases this bit pattern is exploited for efficiency, in other cases this base order is maintained just for consistency within the library.
 
 # Functionality
-Godoc's alphabetical presentation is a little messy for this package.  Here are some topic groupings.  Only the tersest descriptions are given here; see the godoc for full documentation.
+Go doc's alphabetical presentation is a little messy for this package.  Here are some topic groupings.  Only the tersest descriptions are given here; see the go doc for full documentation.
 
 ## Basic sequence operations
 Sequence types defined simply as `[]byte` are `Seq`, `DNA`, `DNA8`, `RNA`, `RNA8`, `AA`, `AA20`.  These types have no constructor functions; simply use a type conversion from `[]byte` or `string`.  They all have stringers which are simple string type conversions.  Also a number of functions work directly on string values.
 
-As a term, a `kmer` is a sequence of a certain number (k) bytes.  There is no separate type defined for a single kmer value but the list type `Kmers []DNA8` carries the assumption that all list elements are the same length.  In contrast elements of `DNA8List []DNA8` may or may not be all the same length, depending on context.
+As a term, a `kmer` is a sequence of a certain number (k) symbols.  There is no separate type defined for a single kmer value but the list type `Kmers []DNA8` carries the assumption that all list elements are the same length.  In contrast elements of `DNA8List []DNA8` may or may not be all the same length, depending on context.
 
 ## Errors and panics
 It's kinda panicky currently.  For performance, you might want to say in a lot of cases that arguments have to be as expected or else it's a programmer error and it's fair to panic.  It's not very nice though and probably lots of places where panics can currently happen should have a little added code to return errors if arguments are invalid.
@@ -51,9 +51,9 @@ It's kinda panicky currently.  For performance, you might want to say in a lot o
 * ASCII case conversion: `Seq.ToLower`, `Seq.ToUpper`,
 * Delete sub-sequences: `Splice(string)`
 * DNA to RNA: `DNA.Transcribe`, `DNA8.Transcribe`
-* Complement, reverse complement: `DNA8Complement`, `DNA8.ReverseComplement`
+* Reverse, Complement: `Seq.Reverse`, `DNA8Complement`, `DNA8.ReverseComplement`
 * With IUPAC ambiguity: `DNAComplement`, `DNA.ReverseComplement`
-* Constants and variables: `CodonTable`, `DNAStart`, `RNAStart`, `AAStop`
+* Constants and variables: `CodonTable`, `DNAStart`, `RNAStart`, `AAStop`, `GapSymbol`
 * Translation: `CodonIndex`, `TranslateCodon`, `IsStartCodon`, `DNA8.Translate`, `DNA8.TranslateORF`
 
 ## Simple tests and statistics
@@ -103,8 +103,9 @@ A `CountProfile` object holds integer counts, a `FracProfile` normalizes these t
 * `FracProfile.MostProbKmer`, FracProfile.MostProbKmers`  construct the most probable kmers
 
 ## Sequence alignment
-* Pairwise linear space: `AlignGlobal2([]byte)`, 
-* Pairwise proteins: `PAM250`, `Blosum62`, `Align(AA20)`, `LinearGap(AA)`, `ConstantGap(AA)`
+* Pairwise: `AlignGlobal`, `AlignLocal`, `AlignPair`, `AlignGlobalAffine`, `AlignGlobalLS()`, 
+* Substitution Matrixes: `PAM250`, `Blosum62`
+* Scores: `LinearGap`, `ConstantGap`
 
 ## Sequence assembly
 * DeBruijn stuff: `Adjacency`, `Overlap`, `DeBruijn`, `DeBruijnK`
