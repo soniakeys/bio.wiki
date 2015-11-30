@@ -79,6 +79,7 @@ In a separate packge `bio/logo` for namespace reasons, generates motif logos in 
 * Linear search: `Seq.AllIndex`, `Seq.AllCount`, `Seq.HammingAllIndex`
 * Count only: `Seq.AllCount`
 * Knuth Morris Pratt: `KMP.Index`, `KMP.AllIndex`
+* Burrows-Wheeler: `BWT.AllIndex`
 * Search reading frames: `DNA8.AAFindAllIndex`, `DNA8.AAFindAllIndex3RC`
 * Find most frequent: `ModalKmers(string)`, `DNA8.ModalHammingKmers`, `DNA8.ModalHammingKmersRC`
 * Find clustered repeats: `KmerClumps(string)`
