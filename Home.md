@@ -136,10 +136,9 @@ Reflecting the introductory course material, algorithms are first developed with
 * Sequence cyclic peptides from spectrum: `IntSpec.SeqCyclicTheo`, `IntSpec.SeqCyclicExp`, `IntSpec.SeqCyclic18Exp`
 * Convolution: `IntSpec.Convolve`, `ConvolveSpectra`
 
-## Phylogenics
-* Tree from distance matrix: `DistanceMatrix.AdditiveTree`, `DistanceMatrix.UPGMA`, `DistanceMatrix.NeighborJoin`
-* Generate test data: `RandomBinaryTree`, `RandomAdditiveMatrix`
+## Phylogenetics
+* Distance matrix: `DNA8List.DistanceMatrix`, `StrList.DistanceMatrix`, `DNA8List.KCompositionDistMat`, `StrList.KCompositionDistMat`
+* Distance metrics: `DNA8.PDistance`, `Seq.PDistance`, `Str.PDistance`, `Str.KCompositionDist`
 * Max parsimony: `DNA8MaxParsimonyRooted`, `DNA8MaxParsimonyUnooted`
-* Newick trees: `ParseNewick`, `NewickNames.RootedDistance`, `NewickNames.RootedDistance`, `NewickNode.Unrooted`
-* Charcter arrays: `CharacterTableFromStrings`, `CharacterArray.SetString`, `setU(CharacterArray)`, `setN(CharacterArray)`, `CharacterArray.IncludeArray`, `CharacterArray.IncludeTaxon`
-* Queries: `CharacterArray.Len`, `CharacterArray.TaxaPresent`, `CharacterArray.Trivial`, `CharacterArray.Subset`
+* Trees: `ParseNewick`, `PhyloList.RootedTree`, `PhyloList.PathLen`, `PhyloList.Distance`, `PhyloRootedTree.Newick`
+* CharacterTables: `PhyloRootedTree.CharacterTable`,`StrKmers.CharacterTable`
